@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Interactive Page</title>
+    <style>
+        /* reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+
+        nav { display: flex; justify-content: space-between; align-items: center; background:#006699; padding:10px 20px; }
+        nav a { color:#fff; text-decoration:none; margin:0 10px; }
+
+        .container { display: grid; grid-template-columns: 1fr 1fr; grid-gap:20px; padding:20px; }
+
+        .carousel, .quiz, .api-section { background:#f9f9f9; padding:20px; border-radius:5px; box-shadow:0 0 5px rgba(0,0,0,0.1); }
+        .carousel img { width:100%; height:auto; border-radius:5px; }
+        .carousel-controls { text-align:center; margin-top:10px; }
+        .carousel-controls button { padding:8px 12px; margin:0 5px; }
+
+        .quiz-question { margin-bottom:15px; }
+        .quiz-options label { display:block; margin:5px 0; }
+        #quizResult { font-weight:bold; margin-top:10px; }
+
+        .api-section button { margin-top:10px; }
+        .api-output { margin-top:10px; }
+
+        /* responsive media queries */
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            nav { flex-direction: column; text-align:center; }
+            nav a { margin:5px 0; }
+            body { font-size:14px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><a href="#">MySite</a></div>
+        <div class="links">
+            <a href="#carousel">Carousel</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#api">API</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="carousel" class="carousel">
+            <h2>Image Carousel</h2>
+            <img id="carouselImage" src="https://via.placeholder.com/600x300?text=Slide+1" alt="carousel">
+            <div class="carousel-controls">
+                <button id="prevBtn">Previous</button>
+                <button id="nextBtn">Next</button>
+            </div>
+        </section>
+
+        <section id="quiz" class="quiz">
+            <h2>Interactive Quiz</h2>
+            <div class="quiz-question" data-correct="a">
+                <p>1. What is the capital of France?</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="a"> Paris</label>
+                    <label><input type="radio" name="q1" value="b"> London</label>
+                    <label><input type="radio" name="q1" value="c"> Rome</label>
+                </div>
+            </div>
+            <div class="quiz-question" data-correct="b">
+                <p>2. Which planet is known as the Red Planet?</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="a"> Earth</label>
+                    <label><input type="radio" name="q2" value="b"> Mars</label>
+                    <label><input type="radio" name="q2" value="c"> Venus</label>
+                </div>
+            </div>
+            <button id="submitQuiz">Submit</button>
+            <div id="quizResult"></div>
+        </section>
+
+        <section id="api" class="api-section">
+            <h2>Fetch a Random Joke</h2>
+            <button id="getJoke">Get Joke</button>
+            <div class="api-output" id="jokeOutput"></div>
+        </section>
+    </div>
+
+    <script>
+        // carousel logic
+        (function(){
+            const images = [
+                'https://via.placeholder.com/600x300?text=Slide+1',
+                'https://via.placeholder.com/600x300?text=Slide+2',
+                'https://via.placeholder.com/600x300?text=Slide+3'
+            ];
+            let index = 0;
+            const imgEl = document.getElementById('carouselImage');
+            document.getElementById('prevBtn').addEventListener('click', ()=>{
+                index = (index - 1 + images.length) % images.length;
+                imgEl.src = images[index];
+            });
+            document.getElementById('nextBtn').addEventListener('click', ()=>{
+                index = (index + 1) % images.length;
+                imgEl.src = images[index];
+            });
+        })();
+
+        // quiz logic
+        document.getElementById('submitQuiz').addEventListener('click', function(){
+            const questions = document.querySelectorAll('.quiz-question');
+            let score = 0;
+            questions.forEach(q=>{
+                const correct = q.getAttribute('data-correct');
+                const selected = q.querySelector('input:checked');
+                if(selected && selected.value === correct) score++;
+            });
+            document.getElementById('quizResult').textContent = `You scored ${score} / ${questions.length}`;
+        });
+
+        // API fetch logic
+        document.getElementById('getJoke').addEventListener('click', function(){
+            fetch('https://official-joke-api.appspot.com/random_joke')
+                .then(res=>res.json())
+                .then(data=>{
+                    document.getElementById('jokeOutput').textContent = data.setup + ' - ' + data.punchline;
+                })
+                .catch(err=>{
+                    document.getElementById('jokeOutput').textContent = 'Error fetching joke.';
+                });
+        });
+    </script>
+</body>
+</html>

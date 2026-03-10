@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        
+        /* Navigation */
+        nav { display: flex; justify-content: space-around; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); padding:15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        nav a { color:#fff; text-decoration:none; padding:10px 20px; font-weight: bold; transition: all 0.3s; border-radius: 25px; }
+        nav a:hover { background:#fff; color:#667eea; transform: scale(1.05); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        
+        /* Header */
+        header { padding:40px 20px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color:#fff; text-align: center; border-radius: 10px; margin: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); animation: slideDown 0.6s ease; }
+        header h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { font-size: 1.1em; }
+        
+        /* Sections */
+        section { padding:30px 20px; background:#fff; margin: 20px; border-radius: 10px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        section h2 { color: #667eea; font-size: 2em; margin-bottom: 20px; }
+        
+        .container { max-width:1000px; margin:0 auto; }
+        .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap:20px; }
+        
+        /* Cards */
+        .card { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding:20px; border-radius:10px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: all 0.3s; border-left: 5px solid #667eea; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4); }
+        .card h3 { color: #667eea; margin-bottom: 15px; font-size: 1.3em; }
+        
+        /* Todo styles */
+        #todoInput { width: calc(100% - 60px); padding:10px; border: 2px solid #667eea; border-radius: 5px; font-size: 1em; transition: 0.3s; }
+        #todoInput:focus { outline: none; box-shadow: 0 0 10px rgba(102, 126, 234, 0.5); transform: scale(1.02); }
+        
+        #addTodo { background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); color:#fff; border:none; padding:10px 20px; cursor:pointer; border-radius: 5px; font-weight: bold; transition: all 0.3s; margin-left: 5px; }
+        #addTodo:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4); }
+        #addTodo:active { transform: scale(0.95); }
+        
+        #todoList { margin-top: 15px; }
+        #todoList li { list-style:none; margin:8px 0; padding:10px; display:flex; justify-content:space-between; align-items:center; background: linear-gradient(90deg, #ffecd2 0%, #fcb69f 100%); border-radius: 5px; animation: fadeIn 0.3s ease; }
+        #todoList button { background: linear-gradient(90deg, #ff6b6b 0%, #ee5a6f 100%); color:#fff; border:none; padding:5px 10px; cursor:pointer; border-radius: 3px; font-weight: bold; transition: 0.2s; }
+        #todoList button:hover { transform: scale(1.1); box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3); }
+        
+        /* Product styles */
+        .filters { display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap; }
+        .filters select { padding:10px; border: 2px solid #667eea; border-radius: 5px; background:#fff; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .filters select:hover { box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3); }
+        
+        .product { border: 2px solid #ddd; padding:15px; border-radius:8px; margin-bottom:10px; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); transition: all 0.3s; }
+        .product:hover { transform: translateX(10px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); border-color: #667eea; }
+        .product strong { color: #764ba2; font-size: 1.1em; }
+        .stars { color: #ffc107; font-size: 1.2em; margin-top: 5px; }
+        
+        /* Contact section */
+        #contact h2 { color: #f5576c; }
+        #contact a { color: #667eea; font-weight: bold; text-decoration: none; transition: 0.3s; }
+        #contact a:hover { color: #764ba2; text-decoration: underline; }
+        
+        /* Animations */
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        
+        /* Responsive */
+        @media (max-width:768px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            nav { flex-direction: column; align-items:stretch; }
+            nav a { text-align: center; margin: 5px 0; }
+            header h1 { font-size: 1.8em; }
+            #todoInput { width: 100%; margin-bottom: 10px; }
+            #addTodo { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <header id="about" class="container">
+        <h1>Srinjana Sahana</h1>
+        <p>✨ Web developer with experience in HTML, CSS, JavaScript, and responsive design. This portfolio demonstrates several interactive components including a to-do list with persistence and a product filter/sort interface.</p>
+    </header>
+
+    <section id="projects" class="container">
+        <h2>💼 Projects</h2>
+        <div class="projects-grid">
+            <div class="card" id="todoCard">
+                <h3>✅ To-Do List (Local Storage)</h3>
+                <input type="text" id="todoInput" placeholder="📝 New task...">
+                <button id="addTodo">➕ Add</button>
+                <ul id="todoList"></ul>
+            </div>
+            <div class="card" id="productCard">
+                <h3>🛍️ Product Filter & Sort</h3>
+                <div class="filters">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+                    <select id="sortSelect">
+                        <option value="default">Sort By</option>
+                        <option value="priceAsc">💰 Price ↑</option>
+                        <option value="priceDesc">💰 Price ↓</option>
+                        <option value="ratingDesc">⭐ Rating ↓</option>
+                    </select>
+                </div>
+                <div id="productList"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>📧 Contact</h2>
+        <p>You can reach me at <a href="mailto:sahana@gmail.com">📬 sahana@gmail.com</a>.</p>
+    </section>
+
+    <script>
+        // To-do list with localStorage
+        const todoInput = document.getElementById('todoInput');
+        const addTodoBtn = document.getElementById('addTodo');
+        const todoListEl = document.getElementById('todoList');
+
+        function loadTodos() {
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todoListEl.innerHTML = '';
+            todos.forEach((todo, idx) => {
+                const li = document.createElement('li');
+                li.textContent = todo;
+                li.style.animation = 'fadeIn 0.3s ease';
+                const delBtn = document.createElement('button');
+                delBtn.textContent = '❌';
+                delBtn.addEventListener('click', () => removeTodo(idx));
+                li.appendChild(delBtn);
+                todoListEl.appendChild(li);
+            });
+        }
+
+        function saveTodos(todos) {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        function addTodo() {
+            const val = todoInput.value.trim();
+            if (!val) return;
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todos.push(val);
+            saveTodos(todos);
+            todoInput.value = '';
+            loadTodos();
+        }
+
+        function removeTodo(index) {
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todos.splice(index, 1);
+            saveTodos(todos);
+            loadTodos();
+        }
+
+        addTodoBtn.addEventListener('click', addTodo);
+        todoInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') addTodo(); });
+        loadTodos();
+
+        // Product filter & sort
+        const products = [
+            { name: 'Widget A', category: 'Widgets', price: 20, rating: 4.5 },
+            { name: 'Gadget B', category: 'Gadgets', price: 35, rating: 4.0 },
+            { name: 'Widget C', category: 'Widgets', price: 25, rating: 3.5 },
+            { name: 'Tool D', category: 'Tools', price: 50, rating: 5.0 }
+        ];
+
+        const categoryFilter = document.getElementById('categoryFilter');
+        const sortSelect = document.getElementById('sortSelect');
+        const productListEl = document.getElementById('productList');
+
+        function populateCategories() {
+            const cats = ['all', ...new Set(products.map(p => p.category))];
+            cats.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+                categoryFilter.appendChild(opt);
+            });
+        }
+
+        function renderProducts() {
+            let filtered = [...products];
+            const cat = categoryFilter.value;
+            if (cat && cat !== 'all') filtered = filtered.filter(p => p.category === cat);
+            const sortVal = sortSelect.value;
+            if (sortVal === 'priceAsc') filtered.sort((a,b)=>a.price-b.price);
+            else if (sortVal === 'priceDesc') filtered.sort((a,b)=>b.price-a.price);
+            else if (sortVal === 'ratingDesc') filtered.sort((a,b)=>b.rating-a.rating);
+            productListEl.innerHTML = '';
+            filtered.forEach(p => {
+                const div = document.createElement('div');
+                div.className = 'product';
+                const stars = '⭐'.repeat(Math.floor(p.rating)) + (p.rating % 1 ? '✨' : '');
+                div.innerHTML = `<strong>${p.name}</strong><br>Category: ${p.category}<br>Price: 💰 $${p.price.toFixed(2)}<div class="stars">${stars} ${p.rating}</div>`;
+                div.addEventListener('mouseenter', () => { div.style.transform = 'scale(1.03)'; });
+                div.addEventListener('mouseleave', () => { div.style.transform = 'scale(1)'; });
+                productListEl.appendChild(div);
+            });
+        }
+
+        categoryFilter.addEventListener('change', renderProducts);
+        sortSelect.addEventListener('change', renderProducts);
+        populateCategories();
+        renderProducts();
+    </script>
+</body>
+</html>

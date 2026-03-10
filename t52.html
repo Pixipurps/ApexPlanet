@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Colorful Web App</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(120deg,#6a11cb,#2575fc);
+color:white;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:15px 30px;
+background:rgba(0,0,0,0.4);
+}
+
+nav h2{
+margin:0;
+}
+
+nav button{
+background:#ffcc00;
+border:none;
+padding:8px 15px;
+cursor:pointer;
+border-radius:6px;
+}
+
+/* Hero Section */
+
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+.hero button{
+padding:12px 25px;
+border:none;
+background:#ff4081;
+color:white;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* Products */
+
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:white;
+color:black;
+padding:15px;
+border-radius:10px;
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.card button{
+margin-top:10px;
+padding:8px 15px;
+background:#2575fc;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* Cart */
+
+.cart{
+position:fixed;
+right:10px;
+bottom:10px;
+background:#ffcc00;
+color:black;
+padding:10px 15px;
+border-radius:8px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+.products{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:600px){
+.products{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:28px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>My Web App</h2>
+<button onclick="showMessage()">Contact</button>
+</nav>
+
+<section class="hero">
+<h1>Welcome to My Colorful Web App</h1>
+<p>Interactive responsive website built with HTML, CSS, and JavaScript</p>
+<button onclick="scrollProducts()">Shop Now</button>
+</section>
+
+<section class="products" id="products">
+
+<div class="card">
+<img loading="lazy" src="https://picsum.photos/300/200?1">
+<h3>Product 1</h3>
+<p>$10</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img loading="lazy" src="https://picsum.photos/300/200?2">
+<h3>Product 2</h3>
+<p>$15</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img loading="lazy" src="https://picsum.photos/300/200?3">
+<h3>Product 3</h3>
+<p>$20</p>
+<button onclick="addCart()">Add to Cart</button>
+</div>
+
+</section>
+
+<div class="cart">
+Cart Items: <span id="count">0</span>
+</div>
+
+<script>
+
+let cart=0;
+
+function addCart(){
+cart++;
+document.getElementById("count").innerText=cart;
+}
+
+function scrollProducts(){
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function showMessage(){
+alert("Contact: example@email.com");
+}
+
+</script>
+
+</body>
+</html>
